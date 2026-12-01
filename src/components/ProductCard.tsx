@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product & { comingSoon?: boo
 
   return (
     <article className="group relative">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-shell">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-shell">
         <Link href={`/product/${product.slug}`} aria-label={product.name} className="block h-full">
           <div className="h-full transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.045]">
             <ProductArt product={product} />
@@ -44,20 +44,20 @@ export function ProductCard({ product }: { product: Product & { comingSoon?: boo
           )}
         </div>
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="mt-3 flex flex-col gap-1.5 sm:mt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0">
           <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
             {fulfilment[product.source].label}
           </p>
-          <h3 className="mt-1.5 truncate text-[15px] font-medium">
+          <h3 className="mt-1 line-clamp-2 break-words text-[15px] font-medium leading-snug sm:mt-1.5">
             <Link href={`/product/${product.slug}`}>{product.name}</Link>
           </h3>
-          <p className="mt-0.5 truncate text-[13px] text-ink-soft">{product.subtitle}</p>
+          <p className="mt-0.5 line-clamp-1 text-[13px] text-ink-soft">{product.subtitle}</p>
         </div>
         {soon ? (
-          <p className="shrink-0 pt-[22px] text-right text-[13px] text-ink-faint">Coming soon</p>
+          <p className="shrink-0 text-[13px] text-ink-faint sm:pt-[22px] sm:text-right">Coming soon</p>
         ) : (
-          <p className="shrink-0 pt-[22px] text-right text-[15px] tabular-nums">
+          <p className="shrink-0 text-[15px] font-medium tabular-nums sm:pt-[22px] sm:text-right sm:font-normal">
             {product.compareAt && <s className="mr-1.5 text-[13px] text-ink-faint">{money(product.compareAt)}</s>}
             {money(product.price)}
           </p>

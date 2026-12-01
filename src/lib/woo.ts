@@ -1,6 +1,7 @@
 import "server-only";
 import type { Category, Product } from "./products";
 import type { CurrencyCode } from "./site";
+import { cleanTitle, normaliseSpaces, parseSupplierText } from "./supplier-text";
 
 /**
  * WooCommerce connection for the AliDropship back office (admin.zydane.com).
@@ -72,11 +73,14 @@ const decode = (s: string) =>
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
 
 const plain = (html: string) =>
-  decode(
-    html
-      .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
-      .replace(/<br\s*\/?>|<\/p>|<\/li>/gi, "\n")
-      .replace(/<[^>]+>/g, ""),
+  normaliseSpaces(
+    decode(
+      html
+        .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
+        .replace(/<\/(td|th)>/gi, " ")
+        .replace(/<br\s*\/?>|<\/(p|li|tr|div|h[1-6])>/gi, "\n")
+        .replace(/<[^>]+>/g, ""),
+    ),
   )
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n")
@@ -135,18 +139,15 @@ async function toProduct(p: WooProduct, currency: CurrencyCode): Promise<Product
     }
   }
   const options = optionAttr?.options.filter((o) => !wooVariations || o in wooVariations) ?? [];
-  const description = plain(p.short_description || p.description) || p.name;
-  const longText = plain(p.description);
-  const details = longText
-    .split("\n")
-    .map((l) => l.replace(/^[•\-*]\s*/, "").trim())
-    .filter((l) => l.length > 3 && l.length < 140 && l !== description)
-    .slice(0, 8);
+  const name = cleanTitle(decode(p.name));
+  // Both the short and the full description are cleaned and sorted into a summary, facts, steps and notes.
+  const text = [plain(p.short_description), plain(p.description)].filter(Boolean).join("\n");
+  const parsed = parseSupplierText(text.replace(/^[•\-*]\s*/gm, ""), name);
   const [image, ...gallery] = p.images.map((i) => i.src);
 
   return {
     slug: `c-${p.slug}`,
-    name: decode(p.name),
+    name,
     subtitle: decode(p.categories[0]?.name ?? "Curated find"),
     price,
     baseCurrency: currency,
@@ -154,8 +155,11 @@ async function toProduct(p: WooProduct, currency: CurrencyCode): Promise<Product
     category: categoryOf(p),
     source: "curated",
     supplier: { name: "AliDropship", sku: String(p.id), cost: 0 },
-    description,
-    details: details.length ? details : ["Ships direct from our partner supplier", "Tracking included"],
+    description: parsed.summary,
+    details: parsed.specs.length ? parsed.specs : ["Ships direct from our partner supplier", "Tracking included"],
+    steps: parsed.steps.length ? parsed.steps : undefined,
+    notes: parsed.notes.length ? parsed.notes : undefined,
+    box: parsed.box.length ? parsed.box : undefined,
     variants: options.length ? { label: optionAttr!.name, options } : undefined,
     rating: p.rating_count > 0 ? money(p.average_rating) : undefined,
     reviews: p.rating_count > 0 ? p.rating_count : undefined,

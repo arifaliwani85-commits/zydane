@@ -67,7 +67,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Par
         <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-1.5">/</span> Shop
       </nav>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="display text-6xl sm:text-8xl">{title}</h1>
+        <h1 className="display break-words text-5xl sm:text-8xl">{title}</h1>
         <p className="pb-2 text-sm text-ink-soft">{list.length} {list.length === 1 ? "product" : "products"}</p>
       </div>
 
@@ -86,7 +86,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Par
             </Link>
           ))}
         </div>
-        <div className="flex shrink-0 items-center gap-4 text-[13px]">
+        <div className="-mx-5 flex items-center gap-5 overflow-x-auto whitespace-nowrap px-5 py-1 text-[13px] [scrollbar-width:none] sm:mx-0 sm:shrink-0 sm:gap-4 sm:px-0 [&::-webkit-scrollbar]:hidden">
           <span className="text-ink-faint">Sort</span>
           {sorts.map((s) => (
             <Link

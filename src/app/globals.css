@@ -23,6 +23,8 @@ html {
 }
 
 body {
+  overflow-x: clip;
+  overflow-wrap: break-word;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);

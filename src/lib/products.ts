@@ -60,6 +60,12 @@ export interface Product {
   /** Feature blocks shown on the product page. */
   highlights?: { title: string; text: string }[];
   safety?: string;
+  /** Numbered how-to-use steps. */
+  steps?: string[];
+  /** Warnings shown prominently, such as "Battery not included". */
+  notes?: string[];
+  /** What's in the box. */
+  box?: string[];
   featured?: boolean;
   /** Placeholder product shown as "Coming soon" and not buyable. Remove it or its flag once the product is real. */
   sample?: boolean;

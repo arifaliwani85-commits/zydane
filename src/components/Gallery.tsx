@@ -7,7 +7,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
   const [active, setActive] = useState(0);
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="aspect-square overflow-hidden rounded-[28px] bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -16,7 +16,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
           className="h-full w-full object-contain"
         />
       </div>
-      <div className="mt-4 grid grid-cols-5 gap-2 sm:gap-3">
+      <div className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] sm:mx-0 sm:gap-3 sm:px-0 [&::-webkit-scrollbar]:hidden">
         {images.map((src, i) => (
           <button
             key={src}
@@ -24,7 +24,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             onClick={() => setActive(i)}
             aria-label={`Show photo ${i + 1}`}
             aria-pressed={active === i}
-            className={`aspect-square overflow-hidden rounded-xl bg-white ring-offset-2 ring-offset-paper transition ${
+            className={`aspect-square w-[68px] shrink-0 overflow-hidden rounded-xl bg-white ring-offset-2 ring-offset-paper transition sm:w-20 ${
               active === i ? "ring-2 ring-ink" : "opacity-70 hover:opacity-100"
             }`}
           >

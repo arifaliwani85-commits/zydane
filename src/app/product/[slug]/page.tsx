@@ -49,13 +49,15 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="container-x pt-8 lg:pt-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="text-xs text-ink-faint" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-ink">Home</Link> <span className="mx-1.5">/</span>
-        <Link href={`/shop?category=${category.id}`} className="hover:text-ink">{category.name}</Link> <span className="mx-1.5">/</span>
-        <span className="text-ink-soft">{product.name}</span>
+      <nav className="flex min-w-0 items-center gap-1.5 text-xs text-ink-faint" aria-label="Breadcrumb">
+        <Link href="/" className="shrink-0 hover:text-ink">Home</Link>
+        <span aria-hidden>/</span>
+        <Link href={`/shop?category=${category.id}`} className="shrink-0 hover:text-ink">{category.name}</Link>
+        <span aria-hidden>/</span>
+        <span className="min-w-0 truncate text-ink-soft" aria-current="page">{product.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-20 [&>*]:min-w-0">
         {product.image && product.gallery ? (
           <Gallery images={[product.image, ...product.gallery]} name={product.name} />
         ) : (
@@ -77,9 +79,9 @@ export default async function ProductPage({ params }: Props) {
           </div>
         )}
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{f.label} · {category.name}</p>
-          <h1 className="display mt-4 text-5xl sm:text-6xl">{product.name}</h1>
+          <h1 className="display mt-4 text-balance break-words text-[2.5rem] leading-[1.02] sm:text-6xl">{product.name}</h1>
           <p className="mt-3 text-ink-soft">{product.subtitle}</p>
 
           {!product.comingSoon && product.rating && product.reviews ? (
@@ -101,7 +103,14 @@ export default async function ProductPage({ params }: Props) {
             </p>
           )}
 
-          <p className="mt-7 leading-relaxed text-ink-soft">{product.description}</p>
+          <p className="mt-6 break-words leading-relaxed text-ink-soft">{product.description}</p>
+
+          {product.notes && (
+            <div role="note" className="mt-5 flex gap-3 rounded-xl border border-bronze/30 bg-bronze/[0.07] px-4 py-3 text-sm leading-relaxed">
+              <span aria-hidden className="mt-0.5 font-semibold text-bronze">!</span>
+              <span className="break-words">{product.notes.join(" ")}</span>
+            </div>
+          )}
 
           {product.comingSoon ? (
             <div className="mt-9 rounded-2xl border border-line p-6" role="status">
@@ -145,10 +154,37 @@ export default async function ProductPage({ params }: Props) {
               </summary>
               <ul className="mt-4 space-y-2.5 text-sm text-ink-soft">
                 {product.details.map((d) => (
-                  <li key={d} className="flex gap-2.5"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-forest" />{d}</li>
+                  <li key={d} className="flex gap-2.5"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-forest" /><span className="min-w-0 break-words">{d}</span></li>
                 ))}
               </ul>
             </details>
+            {product.steps && (
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium">
+                  How to use <span className="text-xl font-light transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ol className="mt-4 space-y-3 text-sm text-ink-soft">
+                  {product.steps.map((st, i) => (
+                    <li key={st} className="flex gap-3">
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-shell text-xs font-medium text-ink">{i + 1}</span>
+                      <span className="min-w-0 break-words pt-0.5">{st}</span>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+            {product.box && (
+              <details className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium">
+                  What&apos;s in the box <span className="text-xl font-light transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul className="mt-4 space-y-2.5 text-sm text-ink-soft">
+                  {product.box.map((b) => (
+                    <li key={b} className="flex gap-2.5"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-forest" /><span className="min-w-0 break-words">{b}</span></li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {product.safety && (
               <details className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium">
@@ -171,9 +207,9 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {product.highlights && (
-        <section className="mt-24 rounded-[28px] bg-shell px-6 py-14 sm:px-12 lg:py-20">
+        <section className="mt-16 rounded-[28px] bg-shell px-6 py-12 sm:mt-24 sm:px-12 lg:py-20">
           <p className="eyebrow">Why you&apos;ll love it</p>
-          <h2 className="display mt-4 max-w-[18ch] text-5xl sm:text-6xl">{product.name}</h2>
+          <h2 className="display mt-4 max-w-[18ch] break-words text-4xl sm:text-6xl">{product.name}</h2>
           <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {product.highlights.map((h, i) => (
               <div key={h.title} className="border-t border-line pt-6">
@@ -186,8 +222,8 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
 
-      <section className="pt-24">
-        <h2 className="display text-5xl sm:text-6xl">You may also like</h2>
+      <section className="pt-16 sm:pt-24">
+        <h2 className="display text-4xl sm:text-6xl">You may also like</h2>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
           {related.map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
