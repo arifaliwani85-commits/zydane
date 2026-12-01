@@ -126,6 +126,7 @@ export function parseSupplierText(raw: string, fallbackName: string): SupplierTe
     specs: unique([...specs.filter((s) => !/^name:/i.test(s)), ...extra]).slice(0, 16),
     steps: unique(steps).slice(0, 12),
     notes: unique(notes).slice(0, 3),
-    box: unique(box).slice(0, 12),
+    // A bare "Battery not included" is a warning, not box contents; the notes already show it.
+    box: unique(box.filter((b) => !(/not included/i.test(b) && !/^\d+\s*[×*x]/i.test(b)))).slice(0, 12),
   };
 }
