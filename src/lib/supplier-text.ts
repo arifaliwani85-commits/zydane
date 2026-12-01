@@ -43,6 +43,8 @@ const BOX =
   /^(?:packing list|package (?:includes?|list|contents?|including)|packaging|packages?|includes?|included|what'?s in the box|in the box)\s*[:：]\s*(.*)$/i;
 const STEP = /^\(?\s*(\d{1,2})\s*[.)、:：]\s*(?!\d)(.+)$/;
 const SPEC = /^([^:：]{2,32})[:：]\s*(.+)$/;
+/** A line that starts with a quantity, such as "1*Robot" or "2 x Battery", is a packing-list entry. */
+const QUANTITY = /^\d+\s*[*x×]\s*\S/i;
 
 /** "1*RobotBattery not included 1*Pen" becomes ["1 × Robot, Battery not included", "1 × Pen"]. */
 function splitBox(text: string) {
@@ -78,18 +80,27 @@ export function parseSupplierText(raw: string, fallbackName: string): SupplierTe
   const box: string[] = [];
   const free: string[] = [];
 
+  let inBox = false; // true after a "Packing List:" heading whose items are on the following lines
   for (const line of lines) {
     let m: RegExpExecArray | null;
-    if ((m = NOTE.exec(line))) {
+    if (inBox && !HEADING.test(line) && !NOTE.test(line) && !STEP.test(line) && !SPEC.test(line)) {
+      box.push(...splitBox(line));
+    } else if ((m = NOTE.exec(line))) {
+      inBox = false;
       const note = collapseRepeats(m[1]);
       if (note) notes.push(note);
     } else if (HEADING.test(line)) {
-      continue;
+      inBox = false;
     } else if ((m = BOX.exec(line))) {
       if (m[1]) box.push(...splitBox(m[1]));
+      else inBox = true;
+    } else if (QUANTITY.test(line)) {
+      box.push(...splitBox(line));
     } else if ((m = STEP.exec(line))) {
+      inBox = false;
       steps.push(m[2].trim());
     } else if ((m = SPEC.exec(line)) && !/^https?$/i.test(m[1].trim())) {
+      inBox = false;
       specs.push(`${m[1].trim()}: ${m[2].trim()}`);
     } else {
       free.push(line);
