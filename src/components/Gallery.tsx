@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Photo } from "./Photo";
 
 /** Product photo gallery: one large image with a row of selectable thumbnails. */
 export function Gallery({ images, name }: { images: string[]; name: string }) {
@@ -9,10 +10,11 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
   return (
     <div className="min-w-0">
       <div className="aspect-square overflow-hidden rounded-[28px] bg-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Photo
           src={images[active]}
           alt={`${name}, photo ${active + 1} of ${images.length}`}
+          sizes="(min-width:1024px) 50vw, 100vw"
+          priority={active === 0}
           className="h-full w-full object-contain"
         />
       </div>
@@ -28,8 +30,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
               active === i ? "ring-2 ring-ink" : "opacity-70 hover:opacity-100"
             }`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <Photo src={src} alt="" sizes="80px" className="h-full w-full object-cover" />
           </button>
         ))}
       </div>

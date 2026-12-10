@@ -41,6 +41,9 @@ export const defaultMarket: MarketCode = "GB";
  */
 export const exchangeRates: Record<CurrencyCode, number> = { USD: 1, GBP: 0.78 };
 
+/** The public address of the store, used for canonical links, the sitemap and structured data. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://zydane.com").replace(/\/$/, "");
+
 export const site = {
   name: "Zydane",
   tagline: "Considered essentials for everyday living",

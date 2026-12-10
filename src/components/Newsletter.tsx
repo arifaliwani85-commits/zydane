@@ -24,7 +24,7 @@ export function Newsletter() {
         required
         placeholder="Email address"
         aria-label="Email address"
-        className="h-14 w-full bg-transparent text-base placeholder:text-cream/40 focus:outline-none"
+        className="h-14 w-full bg-transparent text-base placeholder:text-cream/70 focus:outline-none"
       />
       <button className="p-3 transition-transform hover:translate-x-1" aria-label="Subscribe">
         <ArrowIcon />

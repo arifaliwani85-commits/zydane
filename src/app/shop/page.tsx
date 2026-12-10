@@ -5,7 +5,11 @@ import { getCatalog } from "@/lib/catalog";
 import { getMarket } from "@/lib/market";
 import { categories, type Category, type Source } from "@/lib/products";
 
-export const metadata: Metadata = { title: "Shop" };
+export const metadata: Metadata = {
+  title: "Shop",
+  description: "Browse the Zydane line and our curated finds. Free delivery on every order.",
+  alternates: { canonical: "/shop" },
+};
 
 type Params = { category?: string; collection?: string; sort?: string; q?: string };
 
@@ -107,9 +111,12 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Par
           <Link href="/shop" className="btn btn-dark mt-8">Clear filters</Link>
         </div>
       ) : (
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
-          {list.map((p) => <ProductCard key={p.slug} product={p} />)}
-        </div>
+        <>
+          <h2 className="sr-only">Products</h2>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
+            {list.map((p) => <ProductCard key={p.slug} product={p} />)}
+          </div>
+        </>
       )}
     </div>
   );

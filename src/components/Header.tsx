@@ -53,7 +53,7 @@ export function Header() {
 
   return (
     <>
-      <div className="overflow-hidden bg-forest-deep py-2.5 text-cream">
+      <div role="region" aria-label="Store announcements" className="overflow-hidden bg-forest-deep py-2.5 text-cream">
         <div className="marquee flex w-max gap-14 whitespace-nowrap text-[11px] uppercase tracking-[0.2em]">
           {[...notes, ...notes, ...notes, ...notes].map((n, i) => (
             <span key={i} className="flex items-center gap-14" aria-hidden={i >= notes.length}>
@@ -121,7 +121,7 @@ export function Header() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-50 lg:hidden ${menu ? "" : "pointer-events-none"}`} aria-hidden={!menu}>
+      <div className={`fixed inset-0 z-50 lg:hidden ${menu ? "" : "pointer-events-none"}`} inert={!menu}>
         <div
           className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${menu ? "opacity-100" : "opacity-0"}`}
           onClick={() => setMenu(false)}

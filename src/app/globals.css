@@ -5,7 +5,7 @@
   --color-shell: #ece6db;
   --color-ink: #161512;
   --color-ink-soft: #57534a;
-  --color-ink-faint: #8d877b;
+  --color-ink-faint: #696358;
   --color-line: #ddd5c7;
   --color-forest: #1f3a2e;
   --color-forest-deep: #14261e;
@@ -74,14 +74,16 @@ body {
 }
 
 /* Scroll reveal */
-.reveal {
+/* Only hidden when JavaScript is running (the `js` class is set in the page head),
+   so content is never invisible without it. */
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition:
     opacity 0.9s var(--ease-out-soft),
     transform 0.9s var(--ease-out-soft);
 }
-.reveal.is-in {
+.js .reveal.is-in {
   opacity: 1;
   transform: none;
 }
@@ -106,6 +108,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .js .reveal,
   .reveal,
   .rise,
   .marquee {

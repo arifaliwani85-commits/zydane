@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Product } from "@/lib/products";
+import { Photo } from "./Photo";
 
 /**
  * Studio-style product visual. Uses the product photo when `image` is set,
@@ -14,8 +15,12 @@ export function ProductArt({
 }) {
   if (product.image) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={product.image} alt={product.name} loading="lazy" className={`h-full w-full object-cover ${className}`} />
+      <Photo
+        src={product.image}
+        alt={product.name}
+        sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
+        className={`h-full w-full object-cover ${className}`}
+      />
     );
   }
 

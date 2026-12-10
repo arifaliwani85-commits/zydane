@@ -4,20 +4,31 @@ import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
 import { Gallery } from "@/components/Gallery";
 import { CheckIcon, ReturnIcon, StarIcon, TruckIcon } from "@/components/Icons";
+import { photoSources } from "@/components/Photo";
 import { ProductArt } from "@/components/ProductArt";
 import { ProductCard } from "@/components/ProductCard";
 import { formatMoney } from "@/lib/format";
 import { getMarket } from "@/lib/market";
 import { findProduct, getCatalog } from "@/lib/catalog";
 import { categories } from "@/lib/products";
-import { fulfilment, markets, site } from "@/lib/site";
+import { fulfilment, markets, site, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await findProduct((await params).slug, await getMarket());
-  return product ? { title: product.name, description: product.description, ...(product.hidden ? { robots: { index: false, follow: false } } : {}) } : {};
+  if (!product) return {};
+  const description = product.description.length > 160 ? `${product.description.slice(0, 157).trimEnd()}…` : product.description;
+  const image = product.image ? photoSources(product.image).src : undefined;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: `/product/${product.slug}` },
+    openGraph: { title: product.name, description, type: "website", url: `/product/${product.slug}`, ...(image ? { images: [{ url: image }] } : {}) },
+    twitter: { card: "summary_large_image", title: product.name, description },
+    ...(product.hidden || product.comingSoon ? { robots: { index: false, follow: false } } : {}),
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -34,16 +45,49 @@ export default async function ProductPage({ params }: Props) {
     ...products.filter((p) => p.slug !== product.slug && p.category !== product.category && p.featured),
   ].slice(0, 4);
 
+  const abs = (u: string) => (u.startsWith("/") ? `${siteUrl}${photoSources(u).src}` : u);
+  const url = `${siteUrl}/product/${product.slug}`;
+  const buyable = product.available && !product.comingSoon;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description,
-    brand: { "@type": "Brand", name: site.name },
-    ...(product.image ? { image: [product.image, ...(product.gallery ?? [])] } : {}),
-    ...(product.available && !product.comingSoon
-      ? { offers: { "@type": "Offer", price: product.price, priceCurrency: market.currency, availability: "https://schema.org/InStock" } }
-      : {}),
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": `${url}#product`,
+        name: product.name,
+        description: product.description,
+        brand: { "@type": "Brand", name: site.name },
+        category: category.name,
+        ...(product.image ? { image: [product.image, ...(product.gallery ?? [])].map(abs) } : {}),
+        ...(buyable
+          ? {
+              offers: {
+                "@type": "Offer",
+                url,
+                price: product.price.toFixed(2),
+                priceCurrency: market.currency,
+                itemCondition: "https://schema.org/NewCondition",
+                availability: "https://schema.org/InStock",
+                eligibleRegion: { "@type": "Country", name: market.code },
+                seller: { "@type": "Organization", name: site.name },
+                shippingDetails: {
+                  "@type": "OfferShippingDetails",
+                  shippingRate: { "@type": "MonetaryAmount", value: 0, currency: market.currency },
+                  shippingDestination: { "@type": "DefinedRegion", addressCountry: market.code },
+                },
+              },
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: category.name, item: `${siteUrl}/shop?category=${category.id}` },
+          { "@type": "ListItem", position: 3, name: product.name, item: url },
+        ],
+      },
+    ],
   };
 
   return (
@@ -69,7 +113,7 @@ export default async function ProductPage({ params }: Props) {
             <ProductArt product={product} className="scale-[1.7]" />
           </div>
           <div className="hidden aspect-square flex-col justify-between rounded-3xl bg-forest-deep p-8 text-cream sm:flex">
-            <p className="eyebrow !text-cream/50">{f.label}</p>
+            <p className="eyebrow !text-cream/75">{f.label}</p>
             <p className="display text-4xl leading-[1.05]">
               {product.source === "house"
                 ? "Designed by us, made with partners we know by name."

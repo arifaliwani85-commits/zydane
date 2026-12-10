@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { formatMoney } from "@/lib/format";
 import { findProduct, getCatalog } from "@/lib/catalog";
 import { getMarket } from "@/lib/market";
+import { Photo } from "@/components/Photo";
 import { categories } from "@/lib/products";
 import { markets } from "@/lib/site";
 
@@ -52,11 +53,11 @@ export default async function Home() {
 
         <div className="rise relative" style={{ animationDelay: "200ms" }}>
           <Link href={`/product/${hero.slug}`} className="group block aspect-[4/5] overflow-hidden rounded-[28px] bg-[#1b1233]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={hero.image}
+            <Photo
+              src={hero.image!}
               alt={`${hero.name}: glowing potion bottles beside the Zydane Potion Set box`}
-              fetchPriority="high"
+              sizes="(min-width:1024px) 45vw, 100vw"
+              priority
               className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out-soft group-hover:scale-[1.04]"
             />
           </Link>
@@ -65,8 +66,7 @@ export default async function Home() {
             className="absolute -bottom-6 -left-4 hidden w-44 rounded-2xl bg-paper p-2.5 shadow-[0_24px_60px_-20px_rgba(22,21,18,0.35)] transition-transform duration-500 hover:-translate-y-1 sm:block lg:-left-12"
           >
             <div className="aspect-square overflow-hidden rounded-xl bg-white">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.gallery![0]} alt="Everything included in the Fairy Potion Kit" className="h-full w-full object-cover" />
+              <Photo src={hero.gallery![0]} alt="Everything included in the Fairy Potion Kit" sizes="176px" className="h-full w-full object-cover" />
             </div>
             <p className="px-1.5 pt-3 text-[13px] font-medium">24 bottles, all included</p>
             <p className="px-1.5 pb-1.5 text-[13px] text-ink-soft">Shop the kit</p>
@@ -124,7 +124,7 @@ export default async function Home() {
             <div className="aspect-[5/4]"><ProductArt product={story} /></div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="eyebrow !text-cream/50">Our story</p>
+            <p className="eyebrow !text-cream/75">Our story</p>
             <h2 className="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
               Fewer things. <em className="text-[#D9A66B]">Better made.</em>
             </h2>
