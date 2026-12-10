@@ -26,6 +26,9 @@ export default async function SiteMapPage() {
             <li><Link href="/shop?collection=house" className={link}>The Zydane Line</Link></li>
             <li><Link href="/shop?collection=curated" className={link}>Curated Finds</Link></li>
             <li><Link href="/checkout" className={link}>Checkout</Link></li>
+            <li><Link href="/returns" className={link}>Shipping &amp; returns</Link></li>
+            <li><Link href="/privacy" className={link}>Privacy policy</Link></li>
+            <li><Link href="/terms" className={link}>Terms &amp; conditions</Link></li>
           </ul>
         </section>
         <section>

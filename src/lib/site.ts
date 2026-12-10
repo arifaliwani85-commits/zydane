@@ -58,6 +58,19 @@ export const site = {
   phoneHref: "+447377777614",
 } as const;
 
+/**
+ * Company details shown on the legal pages. UK law expects a company website to show
+ * its registered number and registered office: fill these in and they appear automatically.
+ */
+export const company = {
+  legalName: "Zydane Ltd",
+  number: "",
+  registeredOffice: "",
+  vatNumber: "",
+};
+
+export const legalUpdated = "10 December 2026";
+
 export const fulfilment = {
   house: {
     label: "Zydane Line",

@@ -32,7 +32,9 @@ export function Footer() {
           <div>
             <p className="eyebrow !text-cream/75">Care</p>
             <ul className="mt-5 space-y-3">
-              <li><Link className="link-underline" href="/#promise">Shipping &amp; returns</Link></li>
+              <li><Link className="link-underline" href="/returns">Shipping &amp; returns</Link></li>
+              <li><Link className="link-underline" href="/privacy">Privacy policy</Link></li>
+              <li><Link className="link-underline" href="/terms">Terms &amp; conditions</Link></li>
               <li><Link className="link-underline" href="/#story">Our story</Link></li>
               <li><a className="link-underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>
               <li><a className="link-underline" href={`mailto:${site.altEmail}`}>{site.altEmail}</a></li>
