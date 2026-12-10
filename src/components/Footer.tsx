@@ -44,6 +44,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-x flex flex-col items-start justify-between gap-4 py-8 text-xs text-cream/75 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <Link href="/site-map" className="hover:text-cream">Site map</Link>
           <p>Secure checkout · Visa · Mastercard · Amex · Apple Pay · Google Pay</p>
         </div>
       </div>
